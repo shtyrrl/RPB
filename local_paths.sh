@@ -1,0 +1,16 @@
+# Optional paths to existing datasets and weights on the experiment machine.
+# Source this file from bash. The Python entry points also accept custom paths.
+export RPB_DATA_ROOT="${RPB_DATA_ROOT:-$HOME/data}"
+export DDPM_PYTHON="${DDPM_PYTHON:-$HOME/anaconda3/envs/oclt/bin/python}"
+RPB_PYTHON="$HOME/anaconda3/envs/darl/bin/python"
+C10_RAW="$HOME/DARL-main/data/LTOOD/DDPM_AUX_OOD_CIFAR10LT_TENSOR_gpu4_50k_0510_2205"
+C10_AUX="${C10_RAW}_TAILDIST_FILTERED"
+C100_AUX="$HOME/DARL-main/data/LTOOD/DDPM_AUX_OOD_CIFAR100LT_TENSOR_ddpm_aux_ood_cifar100lt_tensor50k_gpu4_after_ckpt_0510_parallel"
+C10_DDPM="$HOME/OC_LT-main/logs_t2h_cifar10lt/ckpt_100000.pt"
+C100_DDPM="$HOME/OC_LT-main/logs_t2h_cifar100lt_ddpm_cifar100lt_t2h_gpu4_0510_parallel/ckpt_500000.pt"
+C10_SCORER="$HOME/DDPM-main/srds/ALA_V2_ID_ONLY_SCORER/cifar10/ir100/train_v2_id_only_scorer_c10lt_e400_gpu3_0528/model_best.pth"
+C100_MODEL="$HOME/DDPM-main/v4/out/autoresearch/apfr_four_ablation_20260729/outputs/APFR_FOUR_ABLATION_CIFAR10_CIFAR100_RESNET18_20260729/cifar100/ir100/train_ar_ts_raw_raw_manymedium_cbvc_c100_four_ablation_s123_20260729/model_best.pth"
+IMAGENET_DDPM="$HOME/Imagenet_Oe/checkpoints/imagenetlt_ddpm64_gpu6_20260621_223629/ckpt_500001.pt"
+IMAGENET_AUX="$HOME/Imagenet_Oe/outputs/DDPM_AUX_OOD_IMAGENETLT_TENSOR_imagenetlt_ddpm64_gpu6_20260621_223629/manifest.json"
+IMAGENET_INITIAL="$HOME/DDPM-main/srds/ALA_V2_ID_ONLY_SCORER/imagenet/ir256/train_v2_id_only_scorer_imagenetlt_e180_gpu2_single_0712/checkpoint-epoch180.pth"
+IMAGENET_MODEL="$HOME/RPB_ImageNetLT_10k_400ep_20261206/full/checkpoint-epoch400.pth"

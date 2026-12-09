@@ -1,0 +1,18 @@
+# RPB detector, Python 3.10. Install torch / torchvision for your CUDA platform.
+torch==2.10.0
+torchvision==0.25.0
+numpy==1.26.3
+pandas==2.3.3
+pillow==12.1.1
+pytorch-ood==0.2.3
+torchmetrics==1.9.0
+torcheval==0.0.7
+scikit-learn==1.7.2
+scikit-image==0.25.2
+scipy==1.15.3
+matplotlib==3.10.8
+seaborn==0.13.2
+openpyxl==3.1.5
+tensorboard==2.16.2
+wandb==0.25.1
+tqdm==4.67.3

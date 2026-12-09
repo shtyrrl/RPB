@@ -1,0 +1,183 @@
+{
+  "name": "RPB",
+  "n_gpu": 1,
+  "beta": 0.5,
+  "dataset": "cifar100",
+  "dout": "cifar",
+  "noise_type": "None",
+  "logging": "none",
+  "test_ood": "odin",
+  "arch": {
+    "type": "ResNet18",
+    "args": {
+      "num_classes": 100,
+      "ood": false,
+      "reduce_dimension": false,
+      "use_norm": true,
+      "returns_feat": true,
+      "num_experts": 3,
+      "tail_fusion_enabled": true,
+      "tail_fusion_use_bias": false,
+      "tail_fusion_use_temperature": false,
+      "fusion_bias_max": 2.0,
+      "fusion_temperature_min": 0.7,
+      "fusion_temperature_max": 1.5
+    }
+  },
+  "data_loader": {
+    "type": "ImbalanceCIFAR100DataLoader",
+    "args": {
+      "batch_size": 128,
+      "shuffle": true,
+      "double_out": true,
+      "num_workers": 4,
+      "imb_factor": 0.01,
+      "resample_weight": 0.0
+    }
+  },
+  "ood_data_loader": {
+    "type": "OoDDataLoader",
+    "args": {
+      "ood_data": "DDPMTensor",
+      "batch_size": 128
+    }
+  },
+  "optimizer": {
+    "type": "SGD",
+    "args": {
+      "lr": 0.1,
+      "weight_decay": 0.0002,
+      "momentum": 0.9,
+      "nesterov": true
+    }
+  },
+  "add_extra_info": true,
+  "loss": {
+    "type": "A3LALoss",
+    "args": {
+      "tau": 3.0,
+      "T": 8.0
+    }
+  },
+  "metrics": [
+    "accuracy",
+    "top_k_acc",
+    "f1_score",
+    "false_positive_rate"
+  ],
+  "lr_scheduler": {
+    "type": "warmup",
+    "args": {
+      "lr_step": [
+        320,
+        360
+      ],
+      "lr_factor": 0.1,
+      "warmup_epoch": 5
+    }
+  },
+  "trainer": {
+    "type": "ALAV4CPFRAdaptiveOODTrainer",
+    "args": {
+      "epochs": 400,
+      "save_period": 100,
+      "verbosity": 2,
+      "monitor": "max val_accuracy",
+      "tensorboard": false,
+      "loss_coefficient": [
+        1.0,
+        0.1
+      ],
+      "alpha": 0.5,
+      "ood_loss_type": "dual_energy_rank",
+      "ood_loss_weight": 0.1,
+      "ood_temperature": 1.0,
+      "ood_margin": 5.0,
+      "ood_filter_type": "shot_percentile_target_ratio",
+      "ood_msp_low": 0.2,
+      "ood_msp_high": 0.7,
+      "ood_min_kept": 1,
+      "ood_filter_detach_score": true,
+      "ood_save_kept_ratio": true,
+      "ood_weight_mode": "none",
+      "ood_weight_center": 0.45,
+      "ood_weight_sigma": 0.15,
+      "ood_weight_min": 0.05,
+      "ood_weight_normalize": false,
+      "save_ood_input": false,
+      "selected_compensation_variant": "v1",
+      "tail_expert_selection": "auto",
+      "tail_expert_select_epoch": 40,
+      "tail_expert_grad_groups": "few",
+      "tail_expert_grad_start_epoch": 40,
+      "tail_expert_grad_ramp_end_epoch": 80,
+      "fusion_grad_ratio": 0.05,
+      "fusion_grad_scope": "tail_head",
+      "ablation_label": "adaptive-ts_raw-raw_manymedium_cbvc",
+      "enable_prototype_repulsion": true,
+      "prototype_target_groups": "many_medium",
+      "prototype_momentum": 0.9,
+      "prototype_radius_quantile": 0.9,
+      "prototype_distance_margin": 0.15,
+      "prototype_loss_weight_max": 0.01,
+      "prototype_anchor_ratio": 0.1,
+      "prototype_loss_start_epoch": 40,
+      "prototype_loss_ramp_end_epoch": 80,
+      "prototype_hard_mining": true,
+      "prototype_hard_topk_ratio": 0.25,
+      "prototype_hard_min_count": 16,
+      "pfr_use_tail_safe_weights": false,
+      "ood_loss_reduction": "raw_batch_mean",
+      "energy_gap_margin": 1.0,
+      "lambda_ood_energy": 1.0,
+      "lambda_rank": 0.5,
+      "prototype_ood_selection_mode": "loss_mass",
+      "prototype_adaptive_loss_mass": 0.6,
+      "prototype_adaptive_min_ratio": 0.1,
+      "prototype_adaptive_max_ratio": 0.4,
+      "fusion_variant": "v4",
+      "disable_aux_ood_filter": true,
+      "ood_warmup_start_epoch": 20,
+      "ood_warmup_end_epoch": 60,
+      "ood_loss_weight_min": 0.0,
+      "energy_margin_mode": "ema_id_percentile",
+      "energy_id_percentile": 90.0,
+      "energy_margin_ema": 0.9,
+      "rank_margin": 1.0,
+      "rank_temperature": 1.0,
+      "lambda_id_energy": 0.25,
+      "target_kept_ratio_many": 0.35,
+      "target_kept_ratio_medium": 0.3,
+      "target_kept_ratio_few": 0.2,
+      "min_kept_ratio_many": 0.1,
+      "min_kept_ratio_medium": 0.08,
+      "min_kept_ratio_few": 0.03,
+      "max_kept_ratio_many": 0.5,
+      "max_kept_ratio_medium": 0.4,
+      "max_kept_ratio_few": 0.25,
+      "tail_safe_tail_prob_high": 0.5,
+      "tail_safe_many_weight": 1.0,
+      "tail_safe_medium_weight": 0.7,
+      "tail_safe_few_weight": 0.25,
+      "tail_safe_tail_prob_weight": 0.5,
+      "use_tail_prototype_filter": true,
+      "prototype_filter_start_epoch": 20,
+      "tail_radius_quantile": 0.95,
+      "tail_radius_slack": 0.02,
+      "tail_proto_band_width": 0.08,
+      "tail_proto_weight": 0.75,
+      "use_aux_ood_filter": false,
+      "fusion_loss_weight": 0.1,
+      "fusion_start_epoch": 40,
+      "fusion_ramp_end_epoch": 80,
+      "fusion_anchor_weight": 0.001,
+      "fusion_bias_reg_weight": 0.0001,
+      "fusion_temperature_reg_weight": 0.0001,
+      "tail_expert_index": 1,
+      "fusion_lr_multiplier": 0.1,
+      "tail_expert_medium_weight": 0.25,
+      "pfr_ood_keep_mode": "all"
+    }
+  },
+  "seed": 123
+}

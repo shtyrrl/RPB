@@ -1,0 +1,52 @@
+{
+  "num_class": 1000,
+  "img_size": 64,
+  "T": 1000,
+  "beta_1": 0.0001,
+  "beta_T": 0.02,
+  "var_type": "fixedlarge",
+  "ch": 128,
+  "ch_mult": [
+    1,
+    2,
+    2,
+    2
+  ],
+  "attn": [
+    1
+  ],
+  "num_res_blocks": 2,
+  "dropout": 0.1,
+  "conditional": true,
+  "cfg": true,
+  "transfer_x0": true,
+  "transfer_mode": "t2h",
+  "transfer_tr_tau": false,
+  "tr_tau": 1.0,
+  "lr": 0.0002,
+  "warmup": 5000,
+  "grad_clip": 1.0,
+  "ema_decay": 0.9999,
+  "total_steps": 500001,
+  "save_step": 100000,
+  "batch_size": 8,
+  "effective_batch_size": 32,
+  "num_workers": 4,
+  "seed": 123,
+  "num_images": 50000,
+  "chunk_size": 10000,
+  "sample_batch_size": 8,
+  "sample_method": "cfg",
+  "omega": 1.5,
+  "val_ratio": 0.1,
+  "preview_count": 50,
+  "chunk_boundaries": [
+    10000,
+    20000,
+    30000,
+    35000,
+    40000,
+    45000,
+    50000
+  ]
+}

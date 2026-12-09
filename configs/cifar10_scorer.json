@@ -1,0 +1,81 @@
+{
+  "name": "RPB",
+  "n_gpu": 1,
+  "beta": 0.5,
+  "dataset": "cifar10",
+  "dout": "cifar",
+  "noise_type": "None",
+  "logging": "none",
+  "test_ood": "odin",
+  "arch": {
+    "type": "ResNet32",
+    "args": {
+      "num_classes": 10,
+      "ood": false,
+      "reduce_dimension": false,
+      "use_norm": true,
+      "returns_feat": true,
+      "num_experts": 3
+    }
+  },
+  "data_loader": {
+    "type": "ImbalanceCIFAR10DataLoader",
+    "args": {
+      "batch_size": 128,
+      "shuffle": true,
+      "double_out": true,
+      "num_workers": 4,
+      "imb_factor": 0.01,
+      "resample_weight": 0.0
+    }
+  },
+  "optimizer": {
+    "type": "SGD",
+    "args": {
+      "lr": 0.1,
+      "weight_decay": 0.0002,
+      "momentum": 0.9,
+      "nesterov": true
+    }
+  },
+  "add_extra_info": true,
+  "loss": {
+    "type": "A3LALoss",
+    "args": {
+      "tau": 3.0,
+      "T": 0.1
+    }
+  },
+  "metrics": [
+    "accuracy",
+    "top_k_acc",
+    "f1_score",
+    "false_positive_rate"
+  ],
+  "lr_scheduler": {
+    "type": "warmup",
+    "args": {
+      "lr_step": [
+        320,
+        360
+      ],
+      "lr_factor": 0.1,
+      "warmup_epoch": 5
+    }
+  },
+  "trainer": {
+    "type": "V2IDOnlyScorerTrainer",
+    "args": {
+      "epochs": 400,
+      "save_period": 100,
+      "verbosity": 2,
+      "monitor": "max val_accuracy",
+      "tensorboard": false,
+      "loss_coefficient": [
+        1.0,
+        0.1
+      ],
+      "alpha": 0.5
+    }
+  }
+}

@@ -1,0 +1,12 @@
+# OC-LT generator, Python 3.9
+--extra-index-url https://download.pytorch.org/whl/cu117
+torch==1.13.1+cu117
+torchvision==0.14.1+cu117
+numpy==1.26.4
+scipy==1.13.1
+scikit-image==0.24.0
+absl-py==2.3.1
+tensorboardX==2.6.5
+ipdb==0.13.13
+pillow==11.3.0
+tqdm==4.67.3
